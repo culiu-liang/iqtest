@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQ Simulation Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cognitive Ability Simulation</h1>
+            <p class="subtitle">Educational Purpose Only</p>
+        </header>
+
+        <div id="start-screen" class="screen active">
+            <h2>Welcome</h2>
+            <p>This test consists of 20 randomly selected questions designed to simulate an IQ assessment.</p>
+            <p>Please answer to the best of your ability. There is no time limit, but focus is recommended.</p>
+            <button id="btn-start" class="btn primary">Start New Test</button>
+        </div>
+
+        <div id="quiz-screen" class="screen hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="question-counter">Question <span id="current-q-num">1</span> of 20</div>
+            
+            <div class="question-box">
+                <h3 id="question-text">Loading...</h3>
+                <div class="options-grid" id="options-container">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-submit-answer" class="btn secondary" disabled>Submit Answer</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen hidden">
+            <h2>Test Completed</h2>
+            <div class="result-card">
+                <div class="iq-circle">
+                    <span id="iq-value">--</span>
+                    <small>IQ Estimate</small>
+                </div>
+                <h3 id="iq-level">--</h3>
+                <p id="iq-summary" class="summary-text"></p>
+            </div>
+            <button id="btn-restart" class="btn primary">New Test</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
